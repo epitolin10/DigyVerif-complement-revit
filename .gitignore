@@ -1,0 +1,5 @@
+bin/
+obj/
+installation/
+.vs/
+*.user

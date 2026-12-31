@@ -1,0 +1,56 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Un résultat par version de Revit, dans ..\installation. Voir ..\construire.cmd -->
+  <PropertyGroup>
+    <RevitVersion Condition="'$(RevitVersion)' == ''">2027</RevitVersion>
+    <RevitDossier Condition="'$(RevitDossier)' == ''">$(ProgramW6432)\Autodesk\Revit $(RevitVersion)</RevitDossier>
+    <RevitInstalle>false</RevitInstalle>
+    <RevitInstalle Condition="Exists('$(RevitDossier)\RevitAPI.dll')">true</RevitInstalle>
+    <!-- .NET 10 pour Revit 2027, .NET 8 pour 2025 et 2026. Un Revit installé indique lui-même sa version de .NET. -->
+    <RevitReglage>$(RevitDossier)\RevitAPI.runtimeconfig.json</RevitReglage>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <TargetFramework Condition="'$(RevitVersion)' &gt;= '2027'">net10.0-windows</TargetFramework>
+    <TargetFramework Condition="Exists('$(RevitReglage)') And $([System.IO.File]::ReadAllText('$(RevitReglage)').Contains('net10.0'))">net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <PlatformTarget>x64</PlatformTarget>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!-- Revit apporte ses propres versions de quelques bibliothèques de .NET : c'est lui qui les choisit. -->
+    <MSBuildWarningsAsMessages>MSB3277</MSBuildWarningsAsMessages>
+    <Version>0.9.0</Version>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <Product>DigyVerif pour Revit</Product>
+    <AssemblyTitle>DigyVerif pour Revit</AssemblyTitle>
+    <Company>DigyVerif</Company>
+    <Copyright>Licence MIT</Copyright>
+    <NeutralLanguage>fr</NeutralLanguage>
+    <SatelliteResourceLanguages>fr</SatelliteResourceLanguages>
+    <DebugType>embedded</DebugType>
+    <!-- Les chemins du poste de construction ne partent pas dans le résultat. -->
+    <PathMap>$(MSBuildThisFileDirectory)=/DigyVerif.Revit/</PathMap>
+    <!-- Le résultat à installer, rangé par version de Revit. -->
+    <OutputPath>..\installation\$(RevitVersion)\</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <IntermediateOutputPath>obj\$(RevitVersion)\</IntermediateOutputPath>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <Using Include="System.IO" />
+    <Using Include="System.Net.Http" />
+  </ItemGroup>
+  <!-- L'API de Revit sert à compiler. Elle n'est jamais copiée avec le complément. -->
+  <ItemGroup Condition="'$(RevitInstalle)' == 'true'">
+    <Reference Include="RevitAPI" HintPath="$(RevitDossier)\RevitAPI.dll" Private="false" />
+    <Reference Include="RevitAPIUI" HintPath="$(RevitDossier)\RevitAPIUI.dll" Private="false" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(RevitInstalle)' != 'true'">
+    <PackageReference Include="Nice3point.Revit.Api.RevitAPI" Version="$(RevitVersion).0.*" IncludeAssets="compile" PrivateAssets="all" />
+    <PackageReference Include="Nice3point.Revit.Api.RevitAPIUI" Version="$(RevitVersion).0.*" IncludeAssets="compile" PrivateAssets="all" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="images\*.png" LogicalName="%(Filename)%(Extension)" />
+    <Resource Include="polices\*.ttf" />
+    <None Include="DigyVerif.addin" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

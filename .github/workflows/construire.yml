@@ -1,0 +1,59 @@
+name: Construire
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  construire:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+      - name: Essayer la connexion et l'envoi
+        run: dotnet run --project essais -c Release
+      - name: Construire pour Revit 2025, 2026 et 2027
+        shell: pwsh
+        run: |
+          foreach ($v in 2025, 2026, 2027) {
+            dotnet build DigyVerif.Revit -c Release -p:RevitVersion=$v -p:ContinuousIntegrationBuild=true
+            if ($LASTEXITCODE) { exit 1 }
+          }
+      - name: Préparer le dossier à installer
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory paquet/licences | Out-Null
+          Copy-Item installer.cmd, LICENSE, README.md paquet
+          Copy-Item DigyVerif.Revit/polices/OFL-*.txt paquet/licences
+          Copy-Item installation paquet -Recurse
+      - uses: actions/upload-artifact@v7
+        with:
+          name: DigyVerif-pour-Revit
+          path: paquet
+          if-no-files-found: error
+
+  publier:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: construire
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: DigyVerif-pour-Revit
+          path: paquet
+      - name: Publier la version, à relire avant diffusion
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ github.ref_name }}
+        run: |
+          (cd paquet && zip -qr "../DigyVerif-pour-Revit-$VERSION.zip" .)
+          gh release create "$VERSION" "DigyVerif-pour-Revit-$VERSION.zip" --repo "$GITHUB_REPOSITORY" --title "DigyVerif pour Revit $VERSION" --generate-notes --draft --prerelease

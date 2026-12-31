@@ -1,0 +1,244 @@
+<Window x:Class="DigyVerif.Revit.Fenetre"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Envoyer vers DigyVerif" Width="500" SizeToContent="Height" ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False" UseLayoutRounding="True" TextOptions.TextFormattingMode="Display"
+        FontFamily="/DigyVerif.Revit;component/polices/#DM Sans 9pt, Segoe UI" FontSize="14" Foreground="#1B1033" Background="#F5F2FC">
+  <Window.Resources>
+    <!-- Charte DigyVerif -->
+    <SolidColorBrush x:Key="Nuit" Color="#1B1033" />
+    <SolidColorBrush x:Key="Violet" Color="#6B3FE8" />
+    <SolidColorBrush x:Key="Brume" Color="#F5F2FC" />
+    <SolidColorBrush x:Key="Ligne" Color="#E1DAF2" />
+    <SolidColorBrush x:Key="Pierre" Color="#5F5878" />
+    <SolidColorBrush x:Key="Orchidee" Color="#E070D8" />
+    <SolidColorBrush x:Key="Corail" Color="#F26B6F" />
+    <BooleanToVisibilityConverter x:Key="Visible" />
+    <DrawingImage x:Key="Logo">
+      <DrawingImage.Drawing>
+        <DrawingGroup>
+            <GeometryDrawing Brush="Transparent" Geometry="M0 0H264V60H0Z" />
+            <GeometryDrawing Brush="#9a7aff" Geometry="F1 M26 4 46.82 16.3 32.11 24.99C30.66 23.23 28.46 22.1 26 22.1C23.1 22.1 20.57 23.66 19.2 25.98L4 17Z" />
+            <GeometryDrawing Brush="#ffffff" Geometry="M4 17 19.2 25.98C18.5 27.16 18.1 28.53 18.1 30C18.1 34.36 21.64 37.9 26 37.9C26.41 37.9 26.81 37.87 27.2 37.81V41.36L36.2 36.04V25.37L33.33 27.06C33.03 26.31 32.62 25.61 32.11 24.99L47.39 15.97Q47.6 15.85 47.83 15.81Q48.07 15.78 48.3 15.84Q48.53 15.9 48.72 16.04Q48.91 16.18 49.03 16.39Q49.2 16.67 49.2 17V43Q49.2 43.32 49.04 43.59Q48.88 43.87 48.61 44.03L26.61 57.03Q26.4 57.15 26.17 57.19Q25.93 57.22 25.7 57.16Q25.47 57.1 25.28 56.96Q25.09 56.82 24.97 56.61Q24.8 56.33 24.8 56V55.29L4 43ZM27.2 53.9 36.2 48.58V37.9L27.2 43.22ZM37.8 47.63 46.8 42.32V31.64L37.8 36.96ZM46.8 29.78V19.1L37.8 24.42V35.1Z" />
+            <GeometryDrawing Brush="#e06dd5" Geometry="F1 M31.75 30C31.75 33.18 29.18 35.75 26 35.75C22.82 35.75 20.25 33.18 20.25 30C20.25 26.82 22.82 24.25 26 24.25C29.18 24.25 31.75 26.82 31.75 30Z" />
+            <GeometryDrawing Brush="#1b0f33" Geometry="F1 M22.71 29.34 25.71 32.14 25.1 32.8 24.4 32.23 29.45 26.03 30.85 27.17 25.19 34.11 21.49 30.66 22.71 29.34Z" />
+            <GeometryDrawing Brush="#ffffff" Geometry="F1 M72.12 44.71V13.14H83.69Q87.92 13.14 91.08 14.36Q94.25 15.58 96.36 17.71Q98.48 19.85 99.54 22.61Q100.6 25.37 100.6 28.41V29.35Q100.6 32.18 99.54 34.93Q98.48 37.68 96.36 39.88Q94.25 42.08 91.08 43.4Q87.92 44.71 83.69 44.71ZM125.9 53.84Q124.2 53.84 122.4 53.71Q120.61 53.58 119.13 53.37V47.63Q120.63 47.82 122.43 47.96Q124.23 48.11 125.76 48.11Q128.52 48.11 130.25 47.49Q131.98 46.87 132.79 45.56Q133.61 44.25 133.61 42.21V40.15Q132.48 42.36 130.47 43.53Q128.46 44.71 125.7 44.71Q123.31 44.71 121.37 43.84Q119.44 42.97 118.07 41.39Q116.7 39.82 115.96 37.69Q115.22 35.56 115.22 33.09V32.12Q115.22 29.64 116 27.5Q116.78 25.37 118.23 23.78Q119.68 22.2 121.68 21.33Q123.67 20.46 126.11 20.46Q128.94 20.46 131.02 21.71Q133.1 22.96 134.28 25.33Q134.46 25.69 134.61 26.08V21.16H140.04V41.78Q140.04 46.08 138.51 48.73Q136.97 51.38 133.84 52.61Q130.7 53.84 125.9 53.84ZM144.48 53.8V48.02H149.36Q150.46 48.02 151.23 47.74Q151.99 47.45 152.48 46.81Q152.96 46.16 153.23 45.04L153.47 44.03H149.02L141.83 21.16H148.7L153.91 38.69H154.76L158.99 21.16H165.5L158.96 46.43Q158.28 49.17 157.05 50.79Q155.83 52.42 153.8 53.11Q151.78 53.8 148.66 53.8ZM79.12 19.67V38.18H84.05Q86.26 38.18 88.01 37.51Q89.76 36.85 90.98 35.63Q92.21 34.41 92.86 32.7Q93.51 30.98 93.51 28.88Q93.51 26.68 92.86 24.97Q92.21 23.27 90.98 22.08Q89.76 20.9 88.01 20.28Q86.26 19.67 84.05 19.67H79.12ZM104.94 44.54V26.2H101.82V21.16H111.79V44.54ZM127.85 38.97Q129.42 38.97 130.69 38.26Q131.96 37.56 132.72 36.22Q133.48 34.89 133.48 33.02V31.76Q133.48 29.94 132.69 28.68Q131.9 27.42 130.62 26.77Q129.34 26.12 127.86 26.12Q126.15 26.12 124.84 26.92Q123.54 27.72 122.8 29.17Q122.07 30.63 122.07 32.6Q122.07 34.58 122.81 36.01Q123.55 37.44 124.85 38.2Q126.15 38.97 127.85 38.97ZM107.61 18.84Q105.69 18.84 104.77 17.84Q103.85 16.84 103.85 15.28Q103.85 13.72 104.77 12.72Q105.69 11.73 107.6 11.73Q109.54 11.73 110.44 12.72Q111.34 13.72 111.34 15.28Q111.34 16.84 110.44 17.84Q109.54 18.84 107.61 18.84Z" />
+            <GeometryDrawing Brush="#e06dd5" Geometry="F1 M205.5 45.31Q202.51 45.31 200.33 44.28Q198.15 43.26 196.79 41.57Q195.42 39.88 194.76 37.79Q194.1 35.7 194.1 33.52V32.75Q194.1 30.53 194.76 28.44Q195.42 26.35 196.79 24.66Q198.15 22.98 200.26 21.97Q202.38 20.97 205.24 20.97Q208.95 20.97 211.37 22.57Q213.78 24.17 214.95 26.69Q216.13 29.21 216.13 32.07V33.91H198.04Q198.15 35.88 198.81 37.51Q199.6 39.46 201.27 40.59Q202.93 41.72 205.5 41.72Q208.19 41.72 209.87 40.53Q211.56 39.33 211.9 37.75H215.74Q215.27 40.1 213.86 41.81Q212.45 43.51 210.32 44.41Q208.19 45.31 205.5 45.31ZM176.4 44.54 165.6 13.37H169.91L179.25 40.78H180.82L189.42 13.37H193.61L183.57 44.54ZM249.31 44.54V25.07H246.15V21.99H249.31V20.59Q249.31 16.79 251.32 14.99Q253.32 13.2 257.21 13.2H260.03V16.62H256.53Q254.95 16.62 254.09 17.49Q253.24 18.37 253.24 19.9V21.99H260.45V25.07H253.24V44.54ZM220.61 44.54V21.74H223.85V28.55Q224.3 25.49 225.88 23.81Q228.08 21.48 232.48 21.48H233.25V25.15H231.8Q228.38 25.15 226.54 26.97Q224.71 28.78 224.71 32.2V44.54ZM238 44.54V24.98H234.49V21.74H242.09V44.54ZM198.21 30.83H212.1Q211.92 29.43 211.43 28.29Q210.66 26.52 209.12 25.54Q207.59 24.56 205.24 24.56Q202.81 24.56 201.2 25.67Q199.6 26.78 198.81 28.7Q198.41 29.69 198.21 30.83ZM239.15 18.07Q237.78 18.07 237.12 17.34Q236.46 16.62 236.46 15.51Q236.46 14.4 237.12 13.67Q237.78 12.94 239.15 12.94Q240.51 12.94 241.18 13.67Q241.84 14.4 241.84 15.51Q241.84 16.62 241.18 17.34Q240.51 18.07 239.15 18.07Z" />
+        </DrawingGroup>
+      </DrawingImage.Drawing>
+    </DrawingImage>
+
+    <Style x:Key="Contour">
+      <Setter Property="Control.Template">
+        <Setter.Value>
+          <ControlTemplate>
+            <Rectangle Margin="-3" Stroke="#6B3FE8" StrokeThickness="2" />
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style TargetType="TextBlock">
+      <Setter Property="TextWrapping" Value="Wrap" />
+      <Setter Property="LineHeight" Value="21" />
+    </Style>
+    <Style x:Key="Titre" TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
+      <Setter Property="FontFamily" Value="/DigyVerif.Revit;component/polices/#Sora, Segoe UI" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="FontSize" Value="19" />
+      <Setter Property="LineHeight" Value="26" />
+    </Style>
+    <Style x:Key="Legende" TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
+      <Setter Property="Foreground" Value="{StaticResource Pierre}" />
+      <Setter Property="FontSize" Value="13" />
+      <Setter Property="LineHeight" Value="18" />
+    </Style>
+    <Style TargetType="Label">
+      <Setter Property="Padding" Value="0,0,0,6" />
+      <Setter Property="FontWeight" Value="Medium" />
+      <Setter Property="Foreground" Value="{StaticResource Nuit}" />
+    </Style>
+    <Style TargetType="Button">
+      <Setter Property="Background" Value="{StaticResource Violet}" />
+      <Setter Property="Foreground" Value="White" />
+      <Setter Property="BorderBrush" Value="{StaticResource Violet}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="Padding" Value="18,10" />
+      <Setter Property="Margin" Value="0,0,12,0" />
+      <Setter Property="FontWeight" Value="Medium" />
+      <Setter Property="Cursor" Value="Hand" />
+      <Setter Property="FocusVisualStyle" Value="{StaticResource Contour}" />
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Border>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+      <Style.Triggers>
+        <Trigger Property="IsMouseOver" Value="True">
+          <Setter Property="Background" Value="{StaticResource Nuit}" />
+          <Setter Property="BorderBrush" Value="{StaticResource Nuit}" />
+        </Trigger>
+        <Trigger Property="IsEnabled" Value="False">
+          <Setter Property="Opacity" Value="0.45" />
+        </Trigger>
+      </Style.Triggers>
+    </Style>
+    <Style x:Key="Discret" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+      <Setter Property="Background" Value="White" />
+      <Setter Property="Foreground" Value="{StaticResource Violet}" />
+      <Setter Property="BorderBrush" Value="{StaticResource Ligne}" />
+      <Style.Triggers>
+        <Trigger Property="IsMouseOver" Value="True">
+          <Setter Property="Background" Value="{StaticResource Brume}" />
+          <Setter Property="BorderBrush" Value="{StaticResource Violet}" />
+        </Trigger>
+      </Style.Triggers>
+    </Style>
+    <Style x:Key="Lien" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+      <Setter Property="HorizontalAlignment" Value="Left" />
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <TextBlock Foreground="#6B3FE8" TextDecorations="Underline" Text="{TemplateBinding Content}" />
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="Champ" TargetType="Control">
+      <Setter Property="Background" Value="White" />
+      <Setter Property="Foreground" Value="{StaticResource Nuit}" />
+      <Setter Property="BorderBrush" Value="{StaticResource Pierre}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="Padding" Value="8,9" />
+      <Setter Property="FocusVisualStyle" Value="{StaticResource Contour}" />
+    </Style>
+    <Style TargetType="TextBox" BasedOn="{StaticResource Champ}" />
+    <Style TargetType="PasswordBox" BasedOn="{StaticResource Champ}" />
+    <Style TargetType="ListBoxItem">
+      <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+      <Setter Property="Padding" Value="12,9" />
+      <Setter Property="Cursor" Value="Hand" />
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ListBoxItem">
+            <Border x:Name="Fond" Background="Transparent" BorderBrush="Transparent" BorderThickness="4,0,0,0" Padding="{TemplateBinding Padding}">
+              <ContentPresenter />
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="Fond" Property="Background" Value="#F5F2FC" />
+              </Trigger>
+              <Trigger Property="IsSelected" Value="True">
+                <Setter TargetName="Fond" Property="Background" Value="#F5F2FC" />
+                <Setter TargetName="Fond" Property="BorderBrush" Value="#6B3FE8" />
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+  </Window.Resources>
+
+  <DockPanel>
+    <Border DockPanel.Dock="Top" Background="{StaticResource Nuit}" Padding="24,14">
+      <Image Source="{StaticResource Logo}" Height="32" HorizontalAlignment="Left" AutomationProperties.Name="DigyVerif" />
+    </Border>
+    <StackPanel Margin="24,20,24,24">
+
+      <Border Background="White" BorderBrush="{StaticResource Corail}" BorderThickness="6,1,1,1" Padding="12,10" Margin="0,0,0,18"
+              Visibility="{Binding AUneErreur, Converter={StaticResource Visible}}">
+        <TextBlock Text="{Binding Erreur}" AutomationProperties.LiveSetting="Assertive" />
+      </Border>
+
+      <!-- 1. Adresse et jeton -->
+      <StackPanel Visibility="{Binding EnConnexion, Converter={StaticResource Visible}}" IsEnabled="{Binding Libre}">
+        <TextBlock Style="{StaticResource Titre}" Text="Se connecter à DigyVerif" />
+        <Label Content="Adresse de DigyVerif" Target="{Binding ElementName=ChampAdresse}" Margin="0,16,0,0" />
+        <TextBox x:Name="ChampAdresse" Text="{Binding Adresse, UpdateSourceTrigger=PropertyChanged}" />
+        <TextBlock Style="{StaticResource Legende}" Margin="0,6,0,0" Foreground="{StaticResource Nuit}"
+                   Visibility="{Binding AdresseEnClair, Converter={StaticResource Visible}}"
+                   Text="Cette adresse n’est pas en https&#160;: le jeton et la maquette passeront en clair sur le réseau." />
+        <Label Content="Jeton d’accès" Target="{Binding ElementName=ChampJeton}" Margin="0,16,0,0" />
+        <PasswordBox x:Name="ChampJeton" MaxLength="200" />
+        <TextBlock Style="{StaticResource Legende}" Margin="0,6,0,0"
+                   Text="Créez-le dans DigyVerif, écran «&#160;Mon compte&#160;». Il reste sur ce poste, chiffré par Windows." />
+        <Button Style="{StaticResource Lien}" Content="Ouvrir «&#160;Mon compte&#160;»" Margin="0,8,0,0" Click="OuvrirCompte" />
+        <StackPanel Orientation="Horizontal" Margin="0,22,0,0">
+          <Button Content="Se connecter" IsDefault="{Binding EnConnexion}" Click="SeConnecter" />
+          <Button Style="{StaticResource Discret}" Content="Fermer" Click="Fermer" />
+        </StackPanel>
+      </StackPanel>
+
+      <!-- 2. Choix du projet -->
+      <StackPanel Visibility="{Binding EnChoix, Converter={StaticResource Visible}}">
+        <TextBlock Style="{StaticResource Titre}" Text="Envoyer la maquette" />
+        <TextBlock Text="{Binding Maquette}" Margin="0,2,0,0" />
+        <Label Content="Projet DigyVerif" Target="{Binding ElementName=ListeProjets}" Margin="0,16,0,0" />
+        <ListBox x:Name="ListeProjets" ItemsSource="{Binding Projets}" SelectedItem="{Binding Projet}" IsEnabled="{Binding Libre}"
+                 MinHeight="60" MaxHeight="230" Background="White" BorderBrush="{StaticResource Pierre}" Padding="0"
+                 TextSearch.TextPath="Nom" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+          <ListBox.ItemTemplate>
+            <DataTemplate>
+              <DockPanel>
+                <TextBlock DockPanel.Dock="Right" Style="{StaticResource Legende}" Text="{Binding Detail}" Margin="12,1,0,0" />
+                <TextBlock Text="{Binding Nom}" TextWrapping="Wrap" />
+              </DockPanel>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+        <TextBlock Margin="0,8,0,0" Text="Aucun projet pour l’instant. Créez-en un dans DigyVerif, puis actualisez la liste."
+                   Visibility="{Binding SansProjet, Converter={StaticResource Visible}}" />
+        <StackPanel Orientation="Horizontal" Margin="0,8,0,0" IsEnabled="{Binding Libre}">
+          <Button Style="{StaticResource Lien}" Content="Actualiser" Margin="0,0,20,0" Click="Actualiser" />
+          <Button Style="{StaticResource Lien}" Content="Créer un projet" Click="CreerProjet" />
+        </StackPanel>
+        <Border BorderBrush="{StaticResource Orchidee}" BorderThickness="6,1,1,1" Background="White" Padding="12,10" Margin="0,16,0,0"
+                Visibility="{Binding AnnuleValidation, Converter={StaticResource Visible}}">
+          <TextBlock Text="{Binding Consequence}" />
+        </Border>
+        <TextBlock Text="{Binding Consequence}" Margin="0,16,0,0">
+          <TextBlock.Style>
+            <Style TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
+              <Style.Triggers>
+                <DataTrigger Binding="{Binding AnnuleValidation}" Value="True">
+                  <Setter Property="Visibility" Value="Collapsed" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Consequence}" Value="{x:Null}">
+                  <Setter Property="Visibility" Value="Collapsed" />
+                </DataTrigger>
+              </Style.Triggers>
+            </Style>
+          </TextBlock.Style>
+        </TextBlock>
+        <StackPanel Orientation="Horizontal" Margin="0,22,0,0">
+          <Button Content="Envoyer" IsDefault="{Binding EnChoix}" IsEnabled="{Binding PeutEnvoyer}" Click="Envoyer" />
+          <Button Style="{StaticResource Discret}" Content="Fermer" Click="Fermer" />
+        </StackPanel>
+        <TextBlock Style="{StaticResource Legende}" Margin="0,20,0,0" Text="{Binding Personne}" />
+        <Button Style="{StaticResource Lien}" Content="Changer de connexion" Margin="0,2,0,0" IsEnabled="{Binding Libre}" Click="ChangerConnexion" />
+      </StackPanel>
+
+      <!-- 3. Export puis envoi -->
+      <StackPanel Visibility="{Binding EnTravail, Converter={StaticResource Visible}}">
+        <TextBlock Style="{StaticResource Titre}" Text="{Binding Maquette}" />
+        <TextBlock Text="{Binding Message}" Margin="0,8,0,0" AutomationProperties.LiveSetting="Polite" />
+        <ProgressBar Height="8" Margin="0,14,0,0" Minimum="0" Maximum="100" BorderThickness="0" Background="{StaticResource Ligne}" Foreground="{StaticResource Violet}"
+                     Value="{Binding Avancement, Mode=OneWay}" IsIndeterminate="{Binding SansMesure}" AutomationProperties.Name="Avancement de l’envoi" />
+        <Button Style="{StaticResource Discret}" Content="Annuler l’envoi" HorizontalAlignment="Left" Margin="0,22,0,0" IsEnabled="{Binding PeutAnnuler}" Click="Annuler" />
+      </StackPanel>
+
+      <!-- 4. Résultat -->
+      <StackPanel Visibility="{Binding EstFini, Converter={StaticResource Visible}}">
+        <TextBlock Style="{StaticResource Titre}" Text="{Binding Message}" AutomationProperties.LiveSetting="Polite" />
+        <TextBlock Margin="0,8,0,0" Text="DigyVerif lit la maquette. Ouvrez-la pour contrôler les données, puis lancez l’analyse." />
+        <StackPanel Orientation="Horizontal" Margin="0,22,0,0">
+          <Button Content="Ouvrir dans DigyVerif" IsDefault="{Binding EstFini}" Click="OuvrirMaquette" />
+          <Button Style="{StaticResource Discret}" Content="Fermer" Click="Fermer" />
+        </StackPanel>
+      </StackPanel>
+    </StackPanel>
+  </DockPanel>
+</Window>

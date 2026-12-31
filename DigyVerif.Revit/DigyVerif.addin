@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RevitAddIns>
+  <AddIn Type="Application">
+    <Name>DigyVerif</Name>
+    <Assembly>DigyVerif\DigyVerif.Revit.dll</Assembly>
+    <AddInId>451053f0-a580-487d-962a-14b32a733e79</AddInId>
+    <FullClassName>DigyVerif.Revit.Complement</FullClassName>
+    <VendorId>DIGYVERIF</VendorId>
+    <VendorDescription>DigyVerif, contrôle de maquettes numériques</VendorDescription>
+  </AddIn>
+</RevitAddIns>
