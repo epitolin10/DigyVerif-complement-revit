@@ -47,12 +47,17 @@ This program will not transfer any information to other networked systems unless
 
 ## Code signing policy
 
-Les versions ne sont pas encore signées. Une demande est prévue auprès de SignPath Foundation. Si elle est acceptée, les versions signées porteront cette mention : « Free code signing provided by [SignPath.io](https://signpath.io), certificate by [SignPath Foundation](https://signpath.org) ».
+*Cette partie est en anglais, car SignPath Foundation la relit.*
 
-- Committers, reviewers and approvers: [epitolin10](https://github.com/epitolin10)
-- Les fichiers publiés sont construits par [GitHub Actions](.github/workflows/construire.yml) à partir de ce dépôt.
-- Chaque version signée sera approuvée à la main.
-- Privacy policy: [Confidentialité](#confidentialité)
+**Releases are not signed yet.** This project is applying to SignPath Foundation for code signing. Once accepted, signed releases will carry this notice:
+
+> Free code signing provided by [SignPath.io](https://signpath.io), certificate by [SignPath Foundation](https://signpath.org)
+
+- Committers and reviewers: [epitolin10](https://github.com/epitolin10)
+- Approvers: [epitolin10](https://github.com/epitolin10)
+- Release files are built by [GitHub Actions](.github/workflows/construire.yml) from the source code in this repository. Every signing request will be approved manually.
+- Privacy policy: [Confidentialité](#confidentialité). This program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it. It only contacts the DigyVerif server address entered by the user.
+- Uninstall: close Revit, then run `installer.cmd /retirer`.
 
 ## Construire
 

@@ -46,14 +46,15 @@ jobs:
     permissions:
       contents: write
     steps:
+      - uses: actions/checkout@v7
       - uses: actions/download-artifact@v8
         with:
           name: DigyVerif-pour-Revit
           path: paquet
-      - name: Publier la version, à relire avant diffusion
+      - name: Publier la version préliminaire
         env:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ github.ref_name }}
         run: |
           (cd paquet && zip -qr "../DigyVerif-pour-Revit-$VERSION.zip" .)
-          gh release create "$VERSION" "DigyVerif-pour-Revit-$VERSION.zip" --repo "$GITHUB_REPOSITORY" --title "DigyVerif pour Revit $VERSION" --generate-notes --draft --prerelease
+          gh release create "$VERSION" "DigyVerif-pour-Revit-$VERSION.zip" --verify-tag --title "DigyVerif pour Revit $VERSION" --notes-file .github/notes-de-version.md --prerelease
